@@ -1,4 +1,4 @@
-import { ThumbsUp, ThumbsDown, Lightbulb, Brain } from "lucide-react";
+import { ThumbsUp, ThumbsDown, Lightbulb, Brain, Loader2Icon } from "lucide-react";
 import { useState } from "react";
 
 function AIFeedbackPanel({ feedback, isLoading, onReevaluate }) {

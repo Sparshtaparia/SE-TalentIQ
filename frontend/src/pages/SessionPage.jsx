@@ -1,6 +1,7 @@
 import { useUser } from "@clerk/clerk-react";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router";
+import toast from "react-hot-toast";
 import { useEndSession, useJoinSession, useSessionById } from "../hooks/useSessions";
 import { PROBLEMS } from "../data/problems";
 import { sessionApi } from "../api/sessions";
@@ -87,9 +88,30 @@ function SessionPage() {
     setIsRunning(true);
     setOutput(null);
 
-    const result = await executeCode(selectedLanguage, code);
-    setOutput(result);
-    setIsRunning(false);
+    try {
+      const result = await sessionApi.executeCode(sessionId, selectedLanguage, code);
+      setOutput(result);
+    } catch (error) {
+      setOutput({
+        success: false,
+        error: error.message || "Failed to execute code"
+      });
+    } finally {
+      setIsRunning(false);
+    }
+  };
+
+  const handleEvaluateCode = async (expectedOutput) => {
+    setIsEvaluating(true);
+    
+    try {
+      const feedback = await sessionApi.evaluateCode(sessionId, selectedLanguage, code, expectedOutput);
+      setAiFeedback(feedback);
+    } catch (error) {
+      toast.error("Failed to evaluate code");
+    } finally {
+      setIsEvaluating(false);
+    }
   };
 
   const handleEndSession = () => {

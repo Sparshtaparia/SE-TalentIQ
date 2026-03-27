@@ -50,16 +50,16 @@ export async function executeCodeJudge0(language, sourceCode) {
       9: 'Exec Timeout'
     };
 
-    const status = result.status?.id || 1;
+    const statusId = result.status?.id || 1;
     const output = result.stdout || '';
     const stderr = result.stderr || result.compile_output || '';
-    const success = [3].includes(status.id);
+    const success = [3].includes(statusId);
 
     return {
       success,
       output,
-      error: stderr || statusMap[status.id] || 'Unknown status',
-      statusId: status.id,
+      error: stderr || statusMap[statusId] || 'Unknown status',
+      statusId,
       time: result.time,
       memory: result.memory
     };

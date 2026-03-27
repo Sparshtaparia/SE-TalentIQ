@@ -37,8 +37,7 @@ export const sessionApi = {
     return response.data;
   },
   evaluateCode: async (sessionId, language, code, expectedOutput) => {
-    const response = await axiosInstance.post(`/sessions/${sessionId}/ai-evaluate`, { 
-      sessionId, 
+    const response = await axiosInstance.post(`/sessions/${sessionId}/evaluate`, { 
       language, 
       code, 
       expectedOutput 
